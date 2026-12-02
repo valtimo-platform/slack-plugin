@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.slack
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.document.domain.impl.request.NewDocumentRequest
 import com.ritense.plugin.domain.PluginConfiguration
@@ -39,6 +38,7 @@ import org.operaton.bpm.engine.RepositoryService
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpMethod
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.databind.node.ObjectNode
 import kotlin.test.fail
 
 @Transactional
@@ -195,7 +195,7 @@ class SlackPluginIT : BaseIntegrationTest() {
                 .createProcessDefinitionQuery()
                 .processDefinitionKey(PROCESS_DEFINITION_KEY)
                 .latestVersion()
-                .singleResult()
+                .singleResult()!!
 
         pluginService.createProcessLink(
             PluginProcessLinkCreateDto(
