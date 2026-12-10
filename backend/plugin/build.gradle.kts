@@ -48,7 +48,7 @@ dependencies {
     // SchedulerAutoConfiguration builds the JdbcTemplateLockProvider the annotation needs.
     compileOnly("net.javacrumbs.shedlock:shedlock-spring")
 
-    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("tools.jackson.core:jackson-databind")
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
 
     // Testing
