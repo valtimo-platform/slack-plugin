@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.slack
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.document.domain.impl.request.NewDocumentRequest
 import com.ritense.plugin.domain.PluginConfiguration
@@ -41,6 +40,7 @@ import org.junit.jupiter.api.Test
 import org.operaton.bpm.engine.RepositoryService
 import org.operaton.bpm.engine.RuntimeService
 import org.springframework.beans.factory.annotation.Autowired
+import tools.jackson.databind.node.ObjectNode
 
 /**
  * Proves the inbound half end to end, against a real process engine: a Slack message creates
@@ -287,7 +287,7 @@ class SlackReceiveMessageIT : BaseIntegrationTest() {
                 .createProcessDefinitionQuery()
                 .processDefinitionKey(processDefinitionKey)
                 .latestVersion()
-                .singleResult()
+                .singleResult()!!
 
         runWithoutAuthorization {
             pluginService.createProcessLink(

@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.slack.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.authorization.annotation.RunWithoutAuthorization
 import com.ritense.plugin.domain.PluginProcessLink
 import com.ritense.valtimoplugins.slack.domain.ProcessedSlackMessage
@@ -26,6 +25,7 @@ import com.ritense.valtimoplugins.slack.repository.ProcessedSlackMessageReposito
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.databind.ObjectMapper
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 

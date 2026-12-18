@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.slack.service
 
-import com.fasterxml.jackson.databind.node.JsonNodeFactory
 import com.ritense.authorization.AuthorizationContext
 import com.ritense.case.service.CaseDefinitionService
 import com.ritense.document.domain.impl.request.NewDocumentRequest
@@ -37,6 +36,7 @@ import org.operaton.bpm.engine.runtime.Execution
 import org.operaton.bpm.model.bpmn.instance.CatchEvent
 import org.operaton.bpm.model.bpmn.instance.MessageEventDefinition
 import org.springframework.stereotype.Service
+import tools.jackson.databind.node.JsonNodeFactory
 import java.util.UUID
 
 /**
